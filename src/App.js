@@ -3,8 +3,9 @@ import React, { useState } from "react";
 function App() {
   const [msg, setMsg] = useState("");
 
+  const backend = process.env.REACT_APP_BACKEND_URL;
   const pingBackend = async () => {
-    const res = await fetch("http://localhost:8001/ping");
+    const res = await fetch(`${backend}/ping`);
     const data = await res.json();
     setMsg(data.message);
   };
